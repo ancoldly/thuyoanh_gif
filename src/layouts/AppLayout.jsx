@@ -3,7 +3,7 @@ import { GraduationCap, Images, ListChecks } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import brandIcon from '../assets/images/1.png';
 
-const OWNER_EMAIL = 'thuyoanh204@gmail.com';
+import { isOwnerUser } from '../lib/owner';
 
 const baseMenu = [
   { to: '/', label: 'Thư mời', icon: GraduationCap },
@@ -12,7 +12,7 @@ const baseMenu = [
 
 export default function AppLayout() {
   const { user } = useAuth();
-  const isOwner = user?.email === OWNER_EMAIL;
+  const isOwner = isOwnerUser(user);
 
   const menu = isOwner ? [...baseMenu, { to: '/danh-sach', label: 'Danh sách', icon: ListChecks }] : baseMenu;
   const flowerTarget = !user ? '/login' : isOwner ? '/' : '/album/manage';

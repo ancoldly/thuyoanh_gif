@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabaseClient';
 const OWNER_EMAIL_DOMAIN = '@gmail.com';
 
 export default function LoginPage() {
-  const [username, setUsername] = useState('thuyoanh204@gmail.com');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const nav = useNavigate();
@@ -38,7 +38,7 @@ export default function LoginPage() {
           <label className="text-sm font-medium text-[#2a4f73]">Username</label>
           <input
             className="input"
-            placeholder="thuyoanh204@gmail.com"
+            placeholder="Email"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />

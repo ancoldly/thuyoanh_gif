@@ -7,7 +7,6 @@ import LoginPage from './pages/LoginPage';
 import GuestListPage from './pages/GuestListPage';
 import ProtectedRoute from './components/ProtectedRoute';
 
-const OWNER_EMAIL = 'thuyoanh204@gmail.com';
 
 export default function App() {
   const location = useLocation();
@@ -21,7 +20,7 @@ export default function App() {
           <Route
             path="/danh-sach"
             element={
-              <ProtectedRoute requiredEmail={OWNER_EMAIL}>
+              <ProtectedRoute>
                 <GuestListPage />
               </ProtectedRoute>
             }

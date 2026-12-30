@@ -27,15 +27,15 @@ You need a recent Node.js LTS release and a [Supabase](https://supabase.com) pro
    npm install
    ```
 
-2. Create `.env` with your own values:
+2. Copy the example environment file and fill in your own values:
 
-   ```dotenv
-   VITE_SUPABASE_URL=
-   VITE_SUPABASE_ANON_KEY=
-   VITE_GOOGLE_MAPS_EMBED_URL=
+   ```bash
+   cp .env.example .env
    ```
 
-3. Set the owner account. Replace the owner email in `supabase/schema.sql`, `src/App.jsx`, `src/pages/AlbumPage.jsx` and `src/pages/LoginPage.jsx`. In `schema.sql`, also replace the password with a strong one, and do not commit it.
+   `VITE_OWNER_EMAIL` is the email of the account that manages the album.
+
+3. In `supabase/schema.sql`, replace `owner@example.com` with the same email and set `owner_password` to a strong password. Do not commit these changes.
 
 4. Run `supabase/schema.sql` in the Supabase SQL Editor. It creates the tables, access policies, `graduation-album` storage bucket and owner account.
 
@@ -60,4 +60,4 @@ Row Level Security controls access in Supabase. Anyone can submit an RSVP or wis
 
 ## Deployment
 
-Run `npm run build` to create a production build in `dist/`. `vercel.json` includes the rewrite that client-side routing needs on Vercel. Add the three environment variables to your Vercel project.
+Run `npm run build` to create a production build in `dist/`. `vercel.json` includes the rewrite that client-side routing needs on Vercel. Add the variables from `.env.example` to your Vercel project.

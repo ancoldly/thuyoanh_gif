@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Camera, ImagePlus } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { useAuth } from '../hooks/useAuth';
+import { isOwnerUser } from '../lib/owner';
 import frameKhung1 from '../assets/images/khung 1.png';
 import frameKhung2 from '../assets/images/khung 2.png';
 import frameKhung3 from '../assets/images/khung 3.png';
@@ -11,7 +12,6 @@ import frameKhung5 from '../assets/images/khung 5.png';
 import frameKhung6 from '../assets/images/khung 6.png';
 import frameKhung7 from '../assets/images/khung 7.png';
 
-const OWNER_EMAIL = 'thuyoanh204@gmail.com';
 const tags = ['Tất cả', 'Bạn bè', 'Gia đình', 'Sân trường', 'Khoảnh khắc vui', 'Ảnh yêu thích'];
 const uploadTags = tags.filter((t) => t !== 'Tất cả');
 const frames = [
@@ -136,7 +136,7 @@ function StickerLayer({ stickers, onPointerDown }) {
 
 export default function AlbumPage() {
   const { user } = useAuth();
-  const isOwner = user?.email === OWNER_EMAIL;
+  const isOwner = isOwnerUser(user);
 
   const [photos, setPhotos] = useState([]);
   const [tag, setTag] = useState('Tất cả');

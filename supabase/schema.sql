@@ -65,28 +65,26 @@ on public.album_photos
 for select
 using (true);
 
--- Owner account email mapped from username thuyoanh204
--- Username: thuyoanh204
--- Password: thuyoanh204@
--- Login email used by app: thuyoanh204@gmail.com
+-- Replace owner@example.com throughout this file with the owner's email
+-- (the same value as VITE_OWNER_EMAIL).
 create policy "owner insert album"
 on public.album_photos
 for insert
 to authenticated
-with check (auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com');
+with check (auth.jwt() ->> 'email' = 'owner@example.com');
 
 create policy "owner update album"
 on public.album_photos
 for update
 to authenticated
-using (auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com')
-with check (auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com');
+using (auth.jwt() ->> 'email' = 'owner@example.com')
+with check (auth.jwt() ->> 'email' = 'owner@example.com');
 
 create policy "owner delete album"
 on public.album_photos
 for delete
 to authenticated
-using (auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com');
+using (auth.jwt() ->> 'email' = 'owner@example.com');
 
 -- ========= STORAGE =========
 insert into storage.buckets (id, name, public)
@@ -109,7 +107,7 @@ for insert
 to authenticated
 with check (
   bucket_id = 'graduation-album'
-  and auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com'
+  and auth.jwt() ->> 'email' = 'owner@example.com'
 );
 
 create policy "owner update graduation album"
@@ -118,11 +116,11 @@ for update
 to authenticated
 using (
   bucket_id = 'graduation-album'
-  and auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com'
+  and auth.jwt() ->> 'email' = 'owner@example.com'
 )
 with check (
   bucket_id = 'graduation-album'
-  and auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com'
+  and auth.jwt() ->> 'email' = 'owner@example.com'
 );
 
 create policy "owner delete graduation album"
@@ -131,7 +129,7 @@ for delete
 to authenticated
 using (
   bucket_id = 'graduation-album'
-  and auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com'
+  and auth.jwt() ->> 'email' = 'owner@example.com'
 );
 
 -- ========= OWNER AUTH USER (SQL) =========
@@ -139,8 +137,14 @@ using (
 do $$
 declare
   new_user_id uuid := gen_random_uuid();
+  -- Set a strong password before running. Do not commit it.
+  owner_password text := 'CHANGE_ME';
 begin
-  if not exists (select 1 from auth.users where email = 'thuyoanh204@gmail.com') then
+  if owner_password = 'CHANGE_ME' then
+    raise exception 'Set owner_password before running this script';
+  end if;
+
+  if not exists (select 1 from auth.users where email = 'owner@example.com') then
     insert into auth.users (
       id,
       instance_id,
@@ -161,13 +165,13 @@ begin
       '00000000-0000-0000-0000-000000000000',
       'authenticated',
       'authenticated',
-      'thuyoanh204@gmail.com',
-      crypt('thuyoanh204@', gen_salt('bf')),
+      'owner@example.com',
+      crypt(owner_password, gen_salt('bf')),
       now(),
       now(),
       now(),
       '{"provider":"email","providers":["email"]}'::jsonb,
-      '{"username":"thuyoanh204"}'::jsonb,
+      '{"username":"owner"}'::jsonb,
       false,
       false
     );
@@ -186,7 +190,7 @@ begin
       new_user_id,
       jsonb_build_object(
         'sub', new_user_id::text,
-        'email', 'thuyoanh204@gmail.com'
+        'email', 'owner@example.com'
       ),
       'email',
       new_user_id::text,
@@ -197,11 +201,11 @@ begin
 end $$;
 
 -- Allow owner to read RSVP list
--- Owner email: thuyoanh204@gmail.com
+-- Owner email: owner@example.com
 drop policy if exists "owner read rsvps" on public.rsvps;
 create policy "owner read rsvps"
 on public.rsvps
 for select
 to authenticated
-using (auth.jwt() ->> 'email' = 'thuyoanh204@gmail.com');
+using (auth.jwt() ->> 'email' = 'owner@example.com');
 
